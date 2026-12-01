@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Kedarnath Trip"/>
+<meta name="theme-color" content="#1a5276"/>
+<title>⛰️ Kedarnath Trip 2026</title>
+<style>
+/* ── RESET & BASE ── */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#eef2f7;color:#1a202c;min-height:100vh;padding-bottom:30px}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,#1a5276 0%,#2471a3 100%);padding:18px 18px 14px;padding-top:calc(env(safe-area-inset-top)+18px);display:flex;align-items:center;gap:12px}
+.hdr-icon{font-size:34px}
+.hdr h1{font-size:19px;font-weight:700;color:#fff}
+.hdr p{font-size:12px;color:rgba(255,255,255,.75);margin-top:2px}
+
+/* ── MEMBERS BAR ── */
+.mbar{background:#fff;padding:10px 14px;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(0,0,0,.07)}
+.mbar::-webkit-scrollbar{display:none}
+.mpill{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mavatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;border:3px solid transparent;transition:border-color .2s}
+.mname{font-size:9px;color:#718096;font-weight:600}
+.mbal{font-size:9px;font-weight:700}
+
+/* ── TAB BAR ── */
+.tbar{position:sticky;top:0;z-index:99;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.tbtn{padding:9px 2px 7px;border:none;background:none;cursor:pointer;font-size:9px;font-weight:700;color:#718096;display:flex;flex-direction:column;align-items:center;gap:2px;border-bottom:3px solid transparent;transition:color .15s;font-family:inherit}
+.tbtn svg{width:18px;height:18px}
+.tbtn.on{color:#1a5276;border-bottom-color:#1a5276}
+
+/* ── CONTENT ── */
+.pg{padding:13px;max-width:480px;margin:0 auto;display:none}
+.pg.on{display:block}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.ctitle{font-size:11px;font-weight:700;color:#718096;text-transform:uppercase;letter-spacing:.5px;margin-bottom:11px}
+
+/* ── TYPE SELECTOR ── */
+.typegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:13px}
+.typebtn{padding:9px 3px;border-radius:12px;border:2px solid rgba(0,0,0,.1);font-size:10px;font-weight:700;cursor:pointer;background:#f7f9fb;color:#718096;text-align:center;transition:all .15s;font-family:inherit;line-height:1.3}
+.typebtn span{display:block;font-size:17px;margin-bottom:2px}
+.typebtn.te{background:#eaf4fb;border-color:#2980b9;color:#1a5276}
+.typebtn.tc{background:#eafaf1;border-color:#27ae60;color:#1a7a3c}
+.typebtn.tl{background:#f5eef8;border-color:#8e44ad;color:#6c3483}
+
+/* ── FORM ── */
+.fg{margin-bottom:11px}
+.fg label{font-size:11px;font-weight:700;color:#718096;display:block;margin-bottom:4px}
+.fg input,.fg select{width:100%;border:1.5px solid rgba(0,0,0,.1);border-radius:11px;padding:10px 12px;font-size:15px;background:#f7f9fb;color:#1a202c;font-family:inherit;font-weight:500;appearance:none;-webkit-appearance:none;transition:border-color .15s}
+.fg input:focus,.fg select:focus{outline:none;border-color:#2980b9}
+.selwrap{position:relative}
+.selwrap::after{content:'▾';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#718096;pointer-events:none}
+
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.crow label{font-size:13px;font-weight:600;color:#1a202c}
+.crow input{border:1.5px solid rgba(0,0,0,.1);border-radius:9px;padding:8px 10px;font-size:14px;background:#f7f9fb;color:#1a202c;font-family:inherit;font-weight:500;width:100%;appearance:none;-webkit-appearance:none}
+.crow input:focus{outline:none;border-color:#27ae60}
+.ctotal{font-size:12px;color:#718096;margin-top:4px}
+.ctotal b{color:#27ae60}
+
+.catrow{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.catrow::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:5px 11px;border-radius:20px;border:1.5px solid rgba(0,0,0,.1);font-size:11px;font-weight:600;cursor:pointer;background:#f7f9fb;color:#718096;transition:all .15s;white-space:nowrap;font-family:inherit}
+.chip.on{background:#1a5276;color:#fff;border-color:#1a5276}
+
+.splitrow{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+.sbtn{padding:8px 4px;border-radius:11px;border:1.5px solid rgba(0,0,0,.1);font-size:11px;font-weight:600;cursor:pointer;background:#f7f9fb;color:#718096;text-align:center;transition:all .15s;font-family:inherit}
+.sbtn.on{background:#1a5276;color:#fff;border-color:#1a5276}
+.pwrap{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.ptog{padding:5px 11px;border:1.5px solid rgba(0,0,0,.1);border-radius:20px;cursor:pointer;font-size:11px;font-weight:600;background:#f7f9fb;color:#718096;transition:all .15s;font-family:inherit}
+.ptog.on{background:#d6eaf8;border-color:#2980b9;color:#1a5276}
+
+.addbtn{width:100%;padding:13px;color:#fff;border:none;border-radius:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px;transition:transform .15s}
+.addbtn:active{transform:scale(.97)}
+.addbtn.ae{background:#1a5276;box-shadow:0 4px 14px rgba(26,82,118,.3)}
+.addbtn.ac{background:#1e8449;box-shadow:0 4px 14px rgba(30,132,73,.3)}
+.addbtn.al{background:#7d3c98;box-shadow:0 4px 14px rgba(125,60,152,.3)}
+
+.ibox{border-radius:10px;padding:9px 11px;font-size:11px;margin-bottom:10px;line-height:1.5}
+.ibox.ie{background:#eaf4fb;border:1px solid #aed6f1;color:#1a5276}
+.ibox.ic{background:#eafaf1;border:1px solid #a9dfbf;color:#1a7a3c}
+.ibox.il{background:#f5eef8;border:1px solid #d2b4de;color:#6c3483}
+
+/* ── EXPENSE LIST ── */
+.eitem{display:flex;align-items:center;gap:9px;padding:10px;border-radius:12px;margin-bottom:7px;border:1px solid rgba(0,0,0,.07)}
+.eitem.te{background:#f0f7fd}
+.eitem.tc{background:#f0faf4}
+.eitem.tl{background:#f9f0fc}
+.eicon{font-size:21px;width:34px;text-align:center;flex-shrink:0}
+.einfo{flex:1;min-width:0}
+.edesc{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emeta{font-size:10px;color:#718096;margin-top:2px;line-height:1.4}
+.eright{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.eamt{font-size:13px;font-weight:700}
+.badge{font-size:8px;font-weight:700;padding:2px 6px;border-radius:8px;text-transform:uppercase}
+.be{background:#d6eaf8;color:#1a5276}
+.bc{background:#d5f5e3;color:#1e8449}
+.bl{background:#f5eef8;color:#7d3c98}
+.edel{background:none;border:none;cursor:pointer;color:#718096;font-size:15px;padding:2px;border-radius:5px;line-height:1}
+
+/* ── SUMMARY ── */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.scard{background:#1a5276;border-radius:12px;padding:12px}
+.slabel{font-size:10px;color:rgba(255,255,255,.75);font-weight:600;margin-bottom:3px}
+.sval{font-size:19px;font-weight:700;color:#fff}
+.brow{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.07);gap:9px}
+.brow:last-child{border-bottom:none}
+.bav{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.binfo{flex:1}
+.bname{font-size:13px;font-weight:700}
+.bsub{font-size:10px;color:#718096;margin-top:1px}
+.bamt{font-size:13px;font-weight:700}
+.pos{color:#1e8449}
+.neg{color:#c0392b}
+.ssub{font-size:11px;font-weight:700;color:#718096;text-transform:uppercase;letter-spacing:.5px;margin:13px 0 8px;display:flex;align-items:center;gap:4px}
+.sitem{display:flex;align-items:center;gap:6px;padding:10px;border-radius:11px;margin-bottom:6px;background:#fadbd8;border:1px solid rgba(192,57,43,.15)}
+.sfrom{font-weight:700;color:#c0392b}
+.sto{font-weight:700;color:#1e8449}
+.sarr{color:#718096;font-size:11px}
+.samt{margin-left:auto;font-weight:700;font-size:13px;color:#c0392b}
+.empty{text-align:center;padding:2rem 1rem;color:#718096;font-size:13px}
+.empty .em{font-size:32px;display:block;margin-bottom:6px}
+
+/* ── MEMBERS EDIT ── */
+.merow{display:flex;gap:7px;align-items:center;margin-bottom:7px}
+.merow input{flex:1;border:1.5px solid rgba(0,0,0,.1);border-radius:9px;padding:9px 11px;font-size:14px;background:#f7f9fb;color:#1a202c;font-family:inherit;font-weight:500}
+.merow input:focus{outline:none;border-color:#2980b9}
+.cdot{width:24px;height:24px;border-radius:50%;flex-shrink:0;border:2px solid rgba(0,0,0,.1)}
+.mrem{background:#fadbd8;color:#c0392b;border:none;border-radius:9px;width:34px;height:34px;font-size:15px;cursor:pointer;flex-shrink:0;font-family:inherit}
+.mrem:active{transform:scale(.93)}
+.maddrow{display:flex;gap:7px;margin-top:4px}
+.maddrow input{flex:1;min-width:0;border:1.5px solid rgba(0,0,0,.1);border-radius:9px;padding:9px 11px;font-size:14px;background:#f7f9fb;color:#1a202c;font-family:inherit;font-weight:500}
+.maddrow input:focus{outline:none;border-color:#2980b9}
+.maddbtn{background:#2980b9;color:#fff;border:none;border-radius:9px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0}
+.maddbtn:active{transform:scale(.96)}
+.savebtn{width:100%;padding:11px;background:#1e8449;color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:3px;box-shadow:0 4px 10px rgba(30,132,73,.22)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1a202c;color:#fff;padding:9px 18px;border-radius:18px;font-size:12px;font-weight:600;z-index:999;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+
+/* ── SAVE REMINDER ── */
+.savebar{background:#fff3cd;border-bottom:1px solid #ffc107;padding:8px 14px;font-size:12px;color:#856404;display:none;align-items:center;justify-content:space-between;gap:8px}
+.savebar.on{display:flex}
+.savebar button{background:#ffc107;border:none;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:#1a202c}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-icon">⛰️</div>
+  <div>
+    <h1>Kedarnath Trip 2026</h1>
+    <p id="hSub">5 people · ₹0 total spent</p>
+  </div>
+</div>
+
+<!-- Save reminder bar -->
+<div class="savebar" id="saveBar">
+  <span>⚠️ New data added! Save the file to keep it.</span>
+  <button onclick="saveFile()">💾 Save File</button>
+</div>
+
+<div class="mbar" id="mbar"></div>
+
+<div class="tbar">
+  <button class="tbtn on" onclick="showPg('add')" id="tb-add">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Add
+  </button>
+  <button class="tbtn" onclick="showPg('list')" id="tb-list">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1" fill="currentColor"/><circle cx="3" cy="12" r="1" fill="currentColor"/><circle cx="3" cy="18" r="1" fill="currentColor"/></svg>Entries
+  </button>
+  <button class="tbtn" onclick="showPg('sum')" id="tb-sum">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="3"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/><line x1="7" y1="16" x2="10" y2="16"/></svg>Summary
+  </button>
+  <button class="tbtn" onclick="showPg('mbrs')" id="tb-mbrs">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Members
+  </button>
+</div>
+
+<!-- ── ADD PAGE ── -->
+<div class="pg on" id="pg-add">
+  <div class="typegrid">
+    <div class="typebtn te" onclick="setType('e',this)" id="ty-e"><span>🧾</span>Group Expense</div>
+    <div class="typebtn" onclick="setType('c',this)" id="ty-c"><span>💰</span>Split Payment</div>
+    <div class="typebtn" onclick="setType('l',this)" id="ty-l"><span>🤝</span>Personal Loan</div>
+  </div>
+
+  <!-- GROUP EXPENSE -->
+  <div id="f-e" class="card">
+    <div class="ctitle">🧾 Group Expense</div>
+    <div class="ibox ie">Ek banda poora paisa deta hai, baad mein sab mein split hoga</div>
+    <div class="fg"><label>Description</label><input id="eD" type="text" placeholder="Hotel, Taxi, Puja thali..." autocomplete="off"/></div>
+    <div class="fg"><label>Total Amount (₹)</label><input id="eA" type="number" placeholder="0" inputmode="numeric"/></div>
+    <div class="fg"><label>Who paid?</label><div class="selwrap"><select id="ePy"></select></div></div>
+    <div class="fg"><label>Category</label><div class="catrow" id="eCats"></div></div>
+    <div class="fg">
+      <label>Split between</label>
+      <div class="splitrow">
+        <div class="sbtn on" id="eSA" onclick="eSplitAll()">👥 Everyone</div>
+        <div class="sbtn" id="eSC" onclick="eSplitCustom()">✅ Select</div>
+      </div>
+      <div id="eSplit" style="display:none"><div class="pwrap" id="eParts"></div></div>
+    </div>
+    <button class="addbtn ae" onclick="addE()">+ Add Group Expense</button>
+  </div>
+
+  <!-- SPLIT PAYMENT -->
+  <div id="f-c" class="card" style="display:none">
+    <div class="ctitle">💰 Split Payment</div>
+    <div class="ibox ic">Jab alag alag logon ne apni jeb se paisa diya — jaise Raj ne ₹800, Vikram ne ₹500 hotel ke liye</div>
+    <div class="fg"><label>Description</label><input id="cD" type="text" placeholder="Hotel booking, Bus ticket..." autocomplete="off"/></div>
+    <div class="fg">
+      <label>Kisne kitna diya? (0 = nahi diya)</label>
+      <div id="cRows"></div>
+      <div class="ctotal">Total: ₹<b id="cTot">0</b></div>
+    </div>
+    <div class="fg">
+      <label>Beneficiaries (expense kiska tha?)</label>
+      <div class="splitrow">
+        <div class="sbtn on" id="cSA" onclick="cSplitAll()">👥 Everyone</div>
+        <div class="sbtn" id="cSC" onclick="cSplitCustom()">✅ Select</div>
+      </div>
+      <div id="cSplit" style="display:none"><div class="pwrap" id="cParts"></div></div>
+    </div>
+    <button class="addbtn ac" onclick="addC()">+ Add Split Payment</button>
+  </div>
+
+  <!-- PERSONAL LOAN -->
+  <div id="f-l" class="card" style="display:none">
+    <div class="ctitle">🤝 Personal Loan</div>
+    <div class="ibox il">Raj ne Vikram ka ₹500 bhar diya kyunki Vikram ke paas change nahi tha — Vikram ko woh wapis dena hoga.<br><br>Yeh group expense mein count NAHI hoga — sirf direct settlement mein dikhega.</div>
+    <div class="fg"><label>Note (optional)</label><input id="lD" type="text" placeholder="Vikram ka hotel ka paisa..." autocomplete="off"/></div>
+    <div class="fg"><label>Amount (₹)</label><input id="lA" type="number" placeholder="0" inputmode="numeric"/></div>
+    <div class="fg"><label>Kisne diya? (Lender)</label><div class="selwrap"><select id="lLn"></select></div></div>
+    <div class="fg"><label>Kisko diya? (Borrower)</label><div class="selwrap"><select id="lBr"></select></div></div>
+    <button class="addbtn al" onclick="addL()">+ Record Personal Loan</button>
+  </div>
+</div>
+
+<!-- ── LIST PAGE ── -->
+<div class="pg" id="pg-list">
+  <div class="card">
+    <div class="ctitle">📋 All Entries</div>
+    <div id="eList"><div class="empty"><span class="em">🧾</span>No entries yet</div></div>
+  </div>
+</div>
+
+<!-- ── SUMMARY PAGE ── -->
+<div class="pg" id="pg-sum">
+  <div class="card">
+    <div class="sgrid">
+      <div class="scard"><div class="slabel">Total Spent</div><div class="sval" id="totAmt">₹0</div></div>
+      <div class="scard"><div class="slabel">Per Person</div><div class="sval" id="perAmt">₹0</div></div>
+    </div>
+    <div class="ssub">👤 Individual Breakdown</div>
+    <div id="bList"></div>
+    <div class="ssub" style="margin-top:14px">💸 Final Settlement</div>
+    <div id="sList"></div>
+  </div>
+</div>
+
+<!-- ── MEMBERS PAGE ── -->
+<div class="pg" id="pg-mbrs">
+  <div class="card">
+    <div class="ctitle">✏️ Edit Member Names</div>
+    <div id="mEdit"></div>
+    <button class="savebtn" onclick="saveMembers()">✓ Save Names</button>
+    <div class="ctitle" style="margin-top:16px">➕ Add New Member</div>
+    <div class="maddrow">
+      <input type="text" id="newM" placeholder="New member name" maxlength="12" autocomplete="off"/>
+      <button class="maddbtn" onclick="addMember()">+ Add</button>
+    </div>
+    <p style="font-size:11px;color:#718096;margin-top:8px;line-height:1.5">Naya member add karne se purane entries change nahi hote. Member ko ✕ se tabhi hata sakte ho jab uska koi entry na ho.</p>
+  </div>
+  <div class="card">
+    <div class="ctitle">💾 Save Data</div>
+    <p style="font-size:12px;color:#718096;margin-bottom:10px;line-height:1.5">
+      Yeh app offline kaam karta hai. Data browser mein save hota hai.<br><br>
+      <b>Agar data delete na ho</b> — same browser use karo. Private/Incognito mode mein data clear ho jaata hai.
+    </p>
+    <button class="savebtn" style="background:#1a5276;box-shadow:0 4px 10px rgba(26,82,118,.25)" onclick="exportData()">📤 Export Data (Backup)</button>
+    <div style="margin-top:8px"></div>
+    <label style="font-size:12px;color:#718096;display:block;margin-bottom:5px;font-weight:700">📥 Import / Restore Backup</label>
+    <input type="file" id="importFile" accept=".json" onchange="importData(this)" style="font-size:12px;width:100%"/>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── COLORS & CATEGORIES ───
+const CLR=[
+  {c:'#2980b9',bg:'#d6eaf8'},{c:'#8e44ad',bg:'#e8daef'},
+  {c:'#e67e22',bg:'#fdebd0'},{c:'#27ae60',bg:'#d5f5e3'},
+  {c:'#c0392b',bg:'#fadbd8'}
+];
+function ensureClr(){
+  while(CLR.length<members.length){
+    const h=Math.round((CLR.length*137.508)%360);
+    CLR.push({c:'hsl('+h+',55%,38%)',bg:'hsl('+h+',65%,90%)'});
+  }
+}
+function clean(v){return String(v||'').replace(/[<>"'&`\\]/g,'').trim();}
+const CATS=[
+  {id:'hotel',l:'🏨 Hotel'},{id:'food',l:'🍛 Food'},
+  {id:'taxi',l:'🚗 Taxi/Bus'},{id:'puja',l:'🪔 Puja'},
+  {id:'horse',l:'🐴 Horse/Palkhi'},{id:'medical',l:'💊 Medical'},
+  {id:'shop',l:'🛍️ Shopping'},{id:'other',l:'📦 Other'}
+];
+
+// ─── STATE ───
+let members=JSON.parse(localStorage.getItem('kt_members')||'["Raj","Vikram","Priya","Ankit","Neha"]');
+let entries=JSON.parse(localStorage.getItem('kt_entries')||'[]');
+let selCat='hotel';
+let eSM='all', eSP=new Set();
+let cSM='all', cSP=new Set();
+let dirty=false;
+
+function save(){
+  localStorage.setItem('kt_members',JSON.stringify(members));
+  localStorage.setItem('kt_entries',JSON.stringify(entries));
+}
+
+// ─── INIT ───
+function init(){
+  ensureClr();
+  eSP=new Set(members); cSP=new Set(members);
+  buildMbar(); buildMEdit(); buildSelects();
+  buildCats(); buildEParts(); buildCParts(); buildCRows();
+  refreshMbar();
+}
+
+function buildMbar(){
+  document.getElementById('mbar').innerHTML=members.map((m,i)=>`
+    <div class="mpill">
+      <div class="mavatar" id="av${i}" style="background:${CLR[i].bg};color:${CLR[i].c}">${m[0].toUpperCase()}</div>
+      <div class="mname">${m}</div>
+      <div class="mbal" id="bl${i}">₹0</div>
+    </div>`).join('');
+}
+
+function buildMEdit(){
+  document.getElementById('mEdit').innerHTML=members.map((m,i)=>`
+    <div class="merow">
+      <div class="cdot" style="background:${CLR[i].c}"></div>
+      <input type="text" id="me${i}" value="${m}" maxlength="12"/>
+      <button class="mrem" onclick="removeMember(${i})" title="Remove">✕</button>
+    </div>`).join('');
+}
+
+function applyNames(){
+  const nn=members.map((m,i)=>{
+    const el=document.getElementById('me'+i);
+    return clean(el?el.value:m)||m;
+  });
+  if(new Set(nn.map(x=>x.toLowerCase())).size!==nn.length){toast('Two members have the same name!');return false;}
+  const map={};
+  members.forEach((m,i)=>{map[m]=nn[i];});
+  const ch=n=>map[n]!==undefined?map[n]:n;
+  entries.forEach(e=>{
+    if(e.pName!==undefined)e.pName=ch(e.pName);
+    if(e.parts)e.parts=e.parts.map(ch);
+    if(e.contrib)e.contrib.forEach(c=>{c.name=ch(c.name);});
+    if(e.lN!==undefined)e.lN=ch(e.lN);
+    if(e.bN!==undefined)e.bN=ch(e.bN);
+  });
+  members=nn;
+  return true;
+}
+
+function rebuildAll(){
+  ensureClr();
+  eSP=new Set(members); cSP=new Set(members);
+  save();
+  buildMbar(); buildMEdit(); buildSelects(); buildEParts(); buildCParts(); buildCRows();
+  refreshMbar();
+}
+
+function saveMembers(){
+  if(!applyNames())return;
+  rebuildAll(); toast('Names saved ✓');
+}
+
+function addMember(){
+  if(!applyNames())return;
+  const inp=document.getElementById('newM');
+  const v=clean(inp.value);
+  if(!v){toast('Enter a name!');return;}
+  if(members.some(m=>m.toLowerCase()===v.toLowerCase())){toast('Name already exists!');return;}
+  if(members.length>=30){toast('Maximum 30 members');return;}
+  members.push(v);
+  inp.value='';
+  rebuildAll(); toast(v+' added ✓');
+}
+
+function removeMember(i){
+  if(!applyNames())return;
+  if(members.length<=2){toast('At least 2 members needed!');return;}
+  const n=members[i];
+  const used=entries.some(e=>e.pName===n||(e.parts&&e.parts.includes(n))||(e.contrib&&e.contrib.some(c=>c.name===n))||e.lN===n||e.bN===n);
+  if(used){toast(n+' has entries — delete them first');return;}
+  if(!confirm('Remove '+n+'?'))return;
+  members.splice(i,1);
+  rebuildAll(); toast('Member removed ✓');
+}
+
+function buildSelects(){
+  const o=members.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+  ['ePy','lLn','lBr'].forEach(id=>document.getElementById(id).innerHTML=o);
+}
+
+function buildCats(){
+  document.getElementById('eCats').innerHTML=CATS.map((c,i)=>`
+    <div class="chip${i===0?' on':''}" onclick="pickCat('${c.id}',this)">${c.l}</div>`).join('');
+}
+function pickCat(id,el){selCat=id;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+
+function buildEParts(){
+  document.getElementById('eParts').innerHTML=members.map((m,i)=>`
+    <div class="ptog on" id="ep${i}" onclick="toggleEP(${i},this)">${m}</div>`).join('');
+}
+function buildCParts(){
+  document.getElementById('cParts').innerHTML=members.map((m,i)=>`
+    <div class="ptog on" id="cp${i}" onclick="toggleCP(${i},this)">${m}</div>`).join('');
+}
+function buildCRows(){
+  document.getElementById('cRows').innerHTML=members.map((m,i)=>`
+    <div class="crow">
+      <label>${m}</label>
+      <input type="number" id="cr${i}" placeholder="₹0" min="0" inputmode="numeric" oninput="updateCTot()"/>
+    </div>`).join('');
+}
+function updateCTot(){
+  let t=0;members.forEach((_,i)=>{t+=parseFloat(document.getElementById('cr'+i).value)||0;});
+  document.getElementById('cTot').textContent=Math.round(t).toLocaleString('en-IN');
+}
+
+// ─── TYPE SWITCH ───
+function setType(t,el){
+  ['e','c','l'].forEach(x=>{
+    document.getElementById('f-'+x).style.display=x===t?'block':'none';
+    document.getElementById('ty-'+x).className='typebtn'+(x===t?' t'+x:'');
+  });
+}
+
+// ─── SPLIT TOGGLES ───
+function eSplitAll(){eSM='all';document.getElementById('eSA').classList.add('on');document.getElementById('eSC').classList.remove('on');document.getElementById('eSplit').style.display='none';eSP=new Set(members);}
+function eSplitCustom(){eSM='c';document.getElementById('eSC').classList.add('on');document.getElementById('eSA').classList.remove('on');document.getElementById('eSplit').style.display='block';}
+function toggleEP(i,el){const n=members[i];if(eSP.has(n)){if(eSP.size>1){eSP.delete(n);el.classList.remove('on');}}else{eSP.add(n);el.classList.add('on');}}
+
+function cSplitAll(){cSM='all';document.getElementById('cSA').classList.add('on');document.getElementById('cSC').classList.remove('on');document.getElementById('cSplit').style.display='none';cSP=new Set(members);}
+function cSplitCustom(){cSM='c';document.getElementById('cSC').classList.add('on');document.getElementById('cSA').classList.remove('on');document.getElementById('cSplit').style.display='block';}
+function toggleCP(i,el){const n=members[i];if(cSP.has(n)){if(cSP.size>1){cSP.delete(n);el.classList.remove('on');}}else{cSP.add(n);el.classList.add('on');}}
+
+// ─── ADD ENTRIES ───
+function addE(){
+  const desc=document.getElementById('eD').value.trim();
+  const amt=parseFloat(document.getElementById('eA').value);
+  const pi=parseInt(document.getElementById('ePy').value);
+  if(!desc){toast('Enter description!');return;}
+  if(!amt||amt<=0){toast('Enter valid amount!');return;}
+  const parts=eSM==='all'?[...members]:[...eSP];
+  const cat=CATS.find(c=>c.id===selCat);
+  entries.push({id:Date.now(),type:'e',desc,amount:amt,pIdx:pi,pName:members[pi],icon:cat.l.split(' ')[0],parts,date:new Date().toLocaleDateString('en-IN')});
+  save(); document.getElementById('eD').value=''; document.getElementById('eA').value='';
+  refreshMbar(); toast('Expense added ✓'); showPg('list');
+}
+
+function addC(){
+  const desc=document.getElementById('cD').value.trim();
+  const contrib=[];let total=0;
+  members.forEach((m,i)=>{const v=parseFloat(document.getElementById('cr'+i).value)||0;if(v>0){contrib.push({name:m,amt:v});total+=v;}});
+  if(!desc){toast('Enter description!');return;}
+  if(!contrib.length){toast('Enter at least one amount!');return;}
+  const parts=cSM==='all'?[...members]:[...cSP];
+  entries.push({id:Date.now(),type:'c',desc,amount:total,contrib,parts,date:new Date().toLocaleDateString('en-IN')});
+  save(); document.getElementById('cD').value='';
+  members.forEach((_,i)=>{document.getElementById('cr'+i).value='';});
+  document.getElementById('cTot').textContent='0';
+  refreshMbar(); toast('Split payment added ✓'); showPg('list');
+}
+
+function addL(){
+  const desc=document.getElementById('lD').value.trim()||'Personal loan';
+  const amt=parseFloat(document.getElementById('lA').value);
+  const li=parseInt(document.getElementById('lLn').value);
+  const bi=parseInt(document.getElementById('lBr').value);
+  if(!amt||amt<=0){toast('Enter valid amount!');return;}
+  if(li===bi){toast('Lender & borrower must differ!');return;}
+  entries.push({id:Date.now(),type:'l',desc,amount:amt,lN:members[li],bN:members[bi],date:new Date().toLocaleDateString('en-IN')});
+  save(); document.getElementById('lD').value=''; document.getElementById('lA').value='';
+  refreshMbar(); toast('Loan recorded ✓'); showPg('list');
+}
+
+function delEntry(id){
+  if(!confirm('Delete this entry?'))return;
+  entries=entries.filter(e=>e.id!==id); save(); buildList(); refreshMbar();
+}
+
+// ─── LIST ───
+function buildList(){
+  const el=document.getElementById('eList');
+  if(!entries.length){el.innerHTML='<div class="empty"><span class="em">🧾</span>No entries yet</div>';return;}
+  el.innerHTML=[...entries].reverse().map(e=>{
+    if(e.type==='e'){
+      const sh=Math.round(e.amount/e.parts.length);
+      return `<div class="eitem te"><div class="eicon">${e.icon}</div>
+        <div class="einfo"><div class="edesc">${e.desc}</div>
+        <div class="emeta">Paid by <b>${e.pName}</b> · ₹${sh}/person · ${e.parts.length} people · ${e.date}</div></div>
+        <div class="eright"><div class="eamt" style="color:#1a5276">₹${e.amount.toLocaleString('en-IN')}</div>
+        <div class="badge be">Expense</div><button class="edel" onclick="delEntry(${e.id})">🗑️</button></div></div>`;
+    }
+    if(e.type==='c'){
+      const py=e.contrib.map(c=>`${c.name} ₹${c.amt}`).join(', ');
+      return `<div class="eitem tc"><div class="eicon">💰</div>
+        <div class="einfo"><div class="edesc">${e.desc}</div>
+        <div class="emeta">${py}<br>Benefit: ${e.parts.length} people · ${e.date}</div></div>
+        <div class="eright"><div class="eamt" style="color:#1e8449">₹${e.amount.toLocaleString('en-IN')}</div>
+        <div class="badge bc">Split</div><button class="edel" onclick="delEntry(${e.id})">🗑️</button></div></div>`;
+    }
+    if(e.type==='l'){
+      return `<div class="eitem tl"><div class="eicon">🤝</div>
+        <div class="einfo"><div class="edesc">${e.desc}</div>
+        <div class="emeta"><b>${e.lN}</b> paid for <b>${e.bN}</b> · ${e.date}</div></div>
+        <div class="eright"><div class="eamt" style="color:#7d3c98">₹${e.amount.toLocaleString('en-IN')}</div>
+        <div class="badge bl">Loan</div><button class="edel" onclick="delEntry(${e.id})">🗑️</button></div></div>`;
+    }
+    return '';
+  }).join('');
+}
+
+// ─── NET BALANCE ───
+function getNet(){
+  const net={};members.forEach(m=>{net[m]=0;});
+  entries.forEach(e=>{
+    if(e.type==='e'){
+      if(net[e.pName]!==undefined) net[e.pName]+=e.amount;
+      const s=e.amount/e.parts.length;
+      e.parts.forEach(p=>{if(net[p]!==undefined) net[p]-=s;});
+    }
+    if(e.type==='c'){
+      e.contrib.forEach(c=>{if(net[c.name]!==undefined) net[c.name]+=c.amt;});
+      const s=e.amount/e.parts.length;
+      e.parts.forEach(p=>{if(net[p]!==undefined) net[p]-=s;});
+    }
+    if(e.type==='l'){
+      if(net[e.lN]!==undefined) net[e.lN]+=e.amount;
+      if(net[e.bN]!==undefined) net[e.bN]-=e.amount;
+    }
+  });
+  return net;
+}
+
+function refreshMbar(){
+  const net=getNet();
+  const total=entries.filter(e=>e.type!=='l').reduce((s,e)=>s+e.amount,0);
+  document.getElementById('hSub').textContent=`${members.length} people · ₹${Math.round(total).toLocaleString('en-IN')} total spent`;
+  members.forEach((m,i)=>{
+    const b=Math.round(net[m]);
+    const el=document.getElementById('bl'+i),av=document.getElementById('av'+i);
+    if(el){el.textContent=(b>=0?'+':'-')+'₹'+Math.abs(b).toLocaleString('en-IN');el.style.color=b>0?'#1e8449':b<0?'#c0392b':'#718096';}
+    if(av) av.style.border=b>0?'3px solid #1e8449':b<0?'3px solid #c0392b':'3px solid transparent';
+  });
+}
+
+// ─── SUMMARY ───
+function buildSummary(){
+  const net=getNet();
+  const total=entries.filter(e=>e.type!=='l').reduce((s,e)=>s+e.amount,0);
+  document.getElementById('totAmt').textContent='₹'+Math.round(total).toLocaleString('en-IN');
+  document.getElementById('perAmt').textContent='₹'+Math.round(total/members.length).toLocaleString('en-IN');
+  document.getElementById('bList').innerHTML=members.map((m,i)=>{
+    const b=Math.round(net[m]);
+    const cl=b>=0?'pos':'neg';
+    const str=b>=0?`+₹${b.toLocaleString('en-IN')}`:`-₹${Math.abs(b).toLocaleString('en-IN')}`;
+    const sub=b>0?`Gets back ₹${b.toLocaleString('en-IN')}`:b<0?`Owes ₹${Math.abs(b).toLocaleString('en-IN')}`:'Settled!';
+    return `<div class="brow">
+      <div class="bav" style="background:${CLR[i].bg};color:${CLR[i].c}">${m[0].toUpperCase()}</div>
+      <div class="binfo"><div class="bname">${m}</div><div class="bsub">${sub}</div></div>
+      <div class="bamt ${cl}">${str}</div>
+    </div>`;
+  }).join('');
+  const rd={};members.forEach(m=>{rd[m]=Math.round(net[m]);});
+  const stl=settle(rd);
+  document.getElementById('sList').innerHTML=stl.length
+    ?stl.map(x=>`<div class="sitem">
+        <span class="sfrom">${x.from}</span>
+        <span class="sarr">pays →</span>
+        <span class="sto">${x.to}</span>
+        <span class="samt">₹${x.amt.toLocaleString('en-IN')}</span>
+      </div>`).join('')
+    :'<div class="empty"><span class="em">🎉</span>Everyone settled up!</div>';
+}
+
+function settle(bal){
+  const pos=[],neg=[];
+  Object.entries(bal).forEach(([n,b])=>{if(b>0)pos.push({n,b});else if(b<0)neg.push({n,b:-b});});
+  pos.sort((a,b)=>b.b-a.b);neg.sort((a,b)=>b.b-a.b);
+  const res=[];let i=0,j=0;
+  while(i<pos.length&&j<neg.length){
+    const a=Math.min(pos[i].b,neg[j].b);
+    if(a>0)res.push({from:neg[j].n,to:pos[i].n,amt:a});
+    pos[i].b-=a;neg[j].b-=a;
+    if(pos[i].b<1)i++;if(neg[j].b<1)j++;
+  }
+  return res;
+}
+
+// ─── EXPORT / IMPORT ───
+function exportData(){
+  const data={members,entries,exported:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='kedarnath_backup_'+new Date().toLocaleDateString('en-IN').replace(/\//g,'-')+'.json';
+  a.click();
+  toast('Backup downloaded ✓');
+}
+
+function importData(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+      if(data.members&&data.entries){
+        members=data.members;entries=data.entries;save();
+        init();toast('Data restored ✓');
+      }else{toast('Invalid backup file!');}
+    }catch(err){toast('Could not read file!');}
+  };
+  reader.readAsText(file);
+}
+
+// ─── NAVIGATION ───
+function showPg(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  document.getElementById('tb-'+id).classList.add('on');
+  if(id==='list')buildList();
+  if(id==='sum')buildSummary();
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2200);
+}
+
+// ─── START ───
+init();
+</script>
+</body>
+</html>
